@@ -104,6 +104,15 @@ for (const engine of engines) {
   const t = top.historyManual;
   check(tag("'top': Back and Forward go to the top even after opt-out clicks"), t.backToFiltered === 0 && t.backToUnfiltered === 0 && t.forwardToFiltered === 0);
 
+  // What an app gives up when it switches restoration off to stop the jump.
+  const n = none.historyManual;
+  check(tag('no withInMemoryScrolling: the second Back does not find the list where the shopper left it'), n.backToUnfiltered !== START, `second Back -> ${n.backToUnfiltered}, the list was left at ${START}`);
+  if (engine === 'chromium') {
+    console.log(`INFO  ${tag(`no withInMemoryScrolling: the product page opened at ${n.onProductPage}`)}`);
+  } else {
+    check(tag('no withInMemoryScrolling: the product page opens part-way down, where the list was'), n.onProductPage === LATER, `product page at ${n.onProductPage}`);
+  }
+
   // 6. A shorter list, and a list that loads late (the README covers these).
   const s = enabled.shortList;
   check(tag('a filter that leaves 12 products: the page ends higher up, never at the top'), s.products === 12 && s.after > 0 && s.after <= s.maxScroll, `${s.after}, max ${s.maxScroll}`);
