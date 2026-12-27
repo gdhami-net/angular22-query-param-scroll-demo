@@ -159,7 +159,7 @@ PASS  chromium: 'top': Back and Forward go to the top even after opt-out clicks
 PASS  chromium: no withInMemoryScrolling: the second Back does not find the list where the shopper left it  (second Back -> 3240, the list was left at 2400)
 INFO  chromium: no withInMemoryScrolling: the product page opened at 0
 PASS  chromium: a filter that leaves 12 products: the page ends higher up, never at the top  (540, max 680)
-INFO  chromium: list emptied while it loads: ends at 2400 (Chromium put the position back once the rows returned)
+INFO  chromium: list emptied while it loads: ends at 2400 (same pixel value, but none of the rows the shopper was reading)
 PASS  chromium: old list kept on screen while it loads: the shopper stays on the same rows  (scrollY 2400 -> 1860, in-stock rows still on screen 8/8)
 PASS  firefox: no withInMemoryScrolling: a filter click leaves the shopper on the same rows  (scrollY 2400 -> 1860, in-stock rows still on screen 8/8)
 PASS  firefox: no withInMemoryScrolling: the sort leaves scrollY alone
