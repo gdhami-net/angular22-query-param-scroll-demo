@@ -1,0 +1,57 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "cli": {
+    "packageManager": "npm",
+    "analytics": false
+  },
+  "newProjectRoot": "projects",
+  "projects": {
+    "shop": {
+      "projectType": "application",
+      "root": "",
+      "sourceRoot": "src",
+      "prefix": "app",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "browser": "src/main.ts",
+            "tsConfig": "tsconfig.app.json",
+            "styles": ["src/styles.css"],
+            "outputPath": "dist/enabled"
+          },
+          "configurations": {
+            "production": {
+              "outputHashing": "all"
+            },
+            "top": {
+              "outputHashing": "all",
+              "outputPath": "dist/top",
+              "fileReplacements": [{ "replace": "src/app/app.config.ts", "with": "src/app/app.config.top.ts" }]
+            },
+            "no-scrolling": {
+              "outputHashing": "all",
+              "outputPath": "dist/no-scrolling",
+              "fileReplacements": [{ "replace": "src/app/app.config.ts", "with": "src/app/app.config.no-scrolling.ts" }]
+            },
+            "development": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular/build:dev-server",
+          "configurations": {
+            "production": { "buildTarget": "shop:build:production" },
+            "development": { "buildTarget": "shop:build:development" }
+          },
+          "defaultConfiguration": "development"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,31 @@
+/* Fixed heights everywhere, so the measuring script knows where things are:
+   header 56 px, intro 600 px, filter bar 64 px, one product row 60 px. */
+* { box-sizing: border-box; }
+html { scroll-behavior: auto; }
+body { margin: 0; font: 16px/1.4 system-ui, sans-serif; color: #1e293b; background: #f8fafc; }
+
+header.site { height: 56px; display: flex; gap: 24px; align-items: center; padding: 0 24px; background: #0f172a; }
+header.site a { color: #e2e8f0; }
+
+.intro { height: 600px; padding: 40px 24px; background: #e2e8f0; }
+.intro h1 { margin: 0 0 12px; font-size: 28px; }
+
+.filters {
+  position: sticky; top: 0; z-index: 1;
+  height: 64px; display: flex; gap: 12px; align-items: center; padding: 0 24px;
+  background: #fff; border-bottom: 1px solid #cbd5e1;
+}
+.filters a { padding: 8px 14px; border: 1px solid #94a3b8; border-radius: 18px; color: inherit; text-decoration: none; }
+.filters select { height: 36px; }
+.filters .count { margin-left: auto; color: #64748b; }
+
+.list { list-style: none; margin: 0; padding: 0 24px 40px; }
+.list li { height: 60px; border-bottom: 1px solid #e2e8f0; }
+.list li a { height: 100%; display: flex; align-items: center; gap: 16px; color: inherit; text-decoration: none; }
+.list li a b { margin-left: auto; }
+.list .tags em { font-style: normal; font-size: 13px; color: #15803d; margin-right: 8px; }
+.list .tags em.sale { color: #b45309; }
+.list li.loading { display: flex; align-items: center; color: #64748b; }
+
+.product { padding: 32px 24px; }
+.product .review { height: 60px; margin: 0; border-bottom: 1px solid #e2e8f0; }

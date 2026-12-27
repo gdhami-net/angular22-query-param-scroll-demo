@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.angular/
+.tmp/
+out-tsc/
+old-angular/node_modules/
+old-angular/dist/
+old-angular/.angular/
+old-angular/src/
+old-angular/angular.json
+old-angular/tsconfig.json
+old-angular/tsconfig.app.json

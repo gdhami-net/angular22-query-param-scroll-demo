@@ -1,0 +1,48 @@
+<section class="intro">
+  <h1>{{ optOut ? 'Filters with scroll="manual"' : 'Filters with the router default' }}</h1>
+  <p>Scroll down, then pick a filter or a sort order. Only the query string changes.</p>
+</section>
+
+<nav class="filters">
+  @if (optOut) {
+    <a routerLink="." [queryParams]="{ show: null }" queryParamsHandling="merge"
+       scroll="manual" data-filter="all">All</a>
+    <a routerLink="." [queryParams]="{ show: 'in-stock' }" queryParamsHandling="merge"
+       scroll="manual" data-filter="in-stock">In stock</a>
+    <a routerLink="." [queryParams]="{ show: 'on-sale' }" queryParamsHandling="merge"
+       scroll="manual" data-filter="on-sale">On sale</a>
+    <select #sortBox (change)="sortKeepingPosition(sortBox.value)" data-sort>
+      <option value="">Newest</option>
+      <option value="price">Price</option>
+    </select>
+  } @else {
+    <a routerLink="." [queryParams]="{ show: null }" queryParamsHandling="merge"
+       data-filter="all">All</a>
+    <a routerLink="." [queryParams]="{ show: 'in-stock' }" queryParamsHandling="merge"
+       data-filter="in-stock">In stock</a>
+    <a routerLink="." [queryParams]="{ show: 'on-sale' }" queryParamsHandling="merge"
+       data-filter="on-sale">On sale</a>
+    <select #sortBox (change)="sortWithDefault(sortBox.value)" data-sort>
+      <option value="">Newest</option>
+      <option value="price">Price</option>
+    </select>
+  }
+  <span class="count" data-count>{{ shown().length }} products</span>
+</nav>
+
+<ul class="list">
+  @for (p of shown(); track p.id) {
+    <li>
+      <a [routerLink]="['/product', p.id]" [attr.data-product]="p.id">
+        <span>{{ p.name }}</span>
+        <span class="tags">
+          @if (p.inStock) { <em>in stock</em> }
+          @if (p.onSale) { <em class="sale">on sale</em> }
+        </span>
+        <b>{{ p.price }} QAR</b>
+      </a>
+    </li>
+  } @empty {
+    <li class="loading">Loading…</li>
+  }
+</ul>

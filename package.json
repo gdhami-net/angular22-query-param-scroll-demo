@@ -1,0 +1,31 @@
+{
+  "name": "angular22-query-param-scroll-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "An Angular 22.3 shop list with router scroll restoration on, where filter links change only the query string: what the router does to the scroll position, and what scroll=\"manual\" changes.",
+  "license": "MIT",
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve",
+    "build": "ng build && ng build --configuration top && ng build --configuration no-scrolling",
+    "measure": "node scripts/measure.mjs",
+    "old": "node scripts/old-angular.mjs",
+    "check": "node check.mjs"
+  },
+  "dependencies": {
+    "@angular/common": "22.3.4",
+    "@angular/compiler": "22.3.4",
+    "@angular/core": "22.3.4",
+    "@angular/platform-browser": "22.3.4",
+    "@angular/router": "22.3.4",
+    "rxjs": "7.8.2",
+    "tslib": "2.9.1"
+  },
+  "devDependencies": {
+    "@angular/build": "22.3.2",
+    "@angular/cli": "22.3.2",
+    "@angular/compiler-cli": "22.3.4",
+    "playwright-core": "1.66.0",
+    "typescript": "6.0.3"
+  }
+}
