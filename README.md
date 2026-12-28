@@ -86,7 +86,7 @@ scroll anchoring below).
 
 ## Output of `npm run check`
 
-A real run on 2026-12-28 (it took 217 s on this laptop), pasted from its log. After a run,
+A real run on 2026-12-28 (it took 200 s on this laptop), pasted from its log. After a run,
 `results/check.json` holds every number for every browser.
 
 ```
@@ -173,7 +173,7 @@ firefox 162.0, window 1000 x 800, scrollY before -> after
     same, overflow-anchor: none       2400 -> 2400  in-stock rows still on screen 0/8, top row 30 -> 44
     sort from code, default           2400 -> 2400
     sort from code, scroll: manual    2400 -> 2400
-    history, default links           filter 2400->1860, scroll to 1800, product 0, Back 0, Back 3240, Forward 0
+    history, default links           filter 2400->1860, scroll to 1800, product 1800, Back 1800, Back 3240, Forward 1440
     history, scroll="manual" links   filter 2400->1860, scroll to 1800, product 1800, Back 1800, Back 3240, Forward 1440
     "On sale" (12 left), manual        2400 -> 540  (max scroll 680)
     list emptied while loading        2400 -> 20    in-stock rows still on screen 0/8, top row 30 -> 1
@@ -238,7 +238,7 @@ PASS  chromium: 'enabled': Back, Back, Forward restore each list position  (Back
 PASS  chromium: 'enabled': with default links the filter jumps, and Back still finds the old position  (filter -> 0, second Back -> 2400)
 PASS  chromium: 'top': Back and Forward go to the top even after opt-out clicks
 PASS  chromium: no withInMemoryScrolling: the second Back does not find the list where the shopper left it  (second Back -> 3240, the list was left at 2400)
-INFO  chromium: no withInMemoryScrolling: the product page opened at 0
+INFO  chromium: no withInMemoryScrolling: the product page opened at 0 and 0 in two tries
 PASS  chromium: a filter that leaves 12 products: the page ends higher up, never at the top  (540, max 680)
 PASS  chromium: list emptied while it loads: none of the rows the shopper was reading are left, even with scroll="manual"  (ends at 2400, in-stock rows still on screen 0/8)
 PASS  chromium: old list kept on screen while it loads: the shopper stays on the same rows  (scrollY 2400 -> 1860, in-stock rows still on screen 8/8)
@@ -258,7 +258,7 @@ PASS  firefox: 'enabled': Back, Back, Forward restore each list position  (Back 
 PASS  firefox: 'enabled': with default links the filter jumps, and Back still finds the old position  (filter -> 0, second Back -> 2400)
 PASS  firefox: 'top': Back and Forward go to the top even after opt-out clicks
 PASS  firefox: no withInMemoryScrolling: the second Back does not find the list where the shopper left it  (second Back -> 3240, the list was left at 2400)
-PASS  firefox: no withInMemoryScrolling: the product page opens part-way down, where the list was  (product page at 1800)
+INFO  firefox: no withInMemoryScrolling: the product page opened at 1800 and 1800 in two tries
 PASS  firefox: a filter that leaves 12 products: the page ends higher up, never at the top  (540, max 680)
 PASS  firefox: list emptied while it loads: none of the rows the shopper was reading are left, even with scroll="manual"  (ends at 20, in-stock rows still on screen 0/8)
 PASS  firefox: old list kept on screen while it loads: the shopper stays on the same rows  (scrollY 2400 -> 1860, in-stock rows still on screen 8/8)
@@ -278,7 +278,7 @@ PASS  webkit: 'enabled': Back, Back, Forward restore each list position  (Back 1
 PASS  webkit: 'enabled': with default links the filter jumps, and Back still finds the old position  (filter -> 0, second Back -> 2400)
 PASS  webkit: 'top': Back and Forward go to the top even after opt-out clicks
 PASS  webkit: no withInMemoryScrolling: the second Back does not find the list where the shopper left it  (second Back -> 3240, the list was left at 2400)
-PASS  webkit: no withInMemoryScrolling: the product page opens part-way down, where the list was  (product page at 1800)
+PASS  webkit: no withInMemoryScrolling: the product page opens part-way down, where the list was  (product page at 1800 and 1800)
 PASS  webkit: a filter that leaves 12 products: the page ends higher up, never at the top  (680, max 680)
 PASS  webkit: list emptied while it loads: none of the rows the shopper was reading are left, even with scroll="manual"  (ends at 20, in-stock rows still on screen 0/8)
 PASS  webkit: old list kept on screen while it loads: the shopper stays on the same rows  (scrollY 2400 -> 1860, in-stock rows still on screen 8/8)
