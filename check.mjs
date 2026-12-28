@@ -107,10 +107,13 @@ for (const engine of engines) {
   // What an app gives up when it switches restoration off to stop the jump.
   const n = none.historyManual;
   check(tag('no withInMemoryScrolling: the second Back does not find the list where the shopper left it'), n.backToUnfiltered !== START, `second Back -> ${n.backToUnfiltered}, the list was left at ${START}`);
-  if (engine === 'chromium') {
-    console.log(`INFO  ${tag(`no withInMemoryScrolling: the product page opened at ${n.onProductPage}`)}`);
+  // Both histories are the same case here: without restoration the link's attribute has nothing to switch off.
+  const pages = [none.historyDefault.onProductPage, n.onProductPage];
+  if (engine === 'webkit') {
+    check(tag('no withInMemoryScrolling: the product page opens part-way down, where the list was'), pages.every((y) => y === LATER), `product page at ${pages.join(' and ')}`);
   } else {
-    check(tag('no withInMemoryScrolling: the product page opens part-way down, where the list was'), n.onProductPage === LATER, `product page at ${n.onProductPage}`);
+    // Firefox lands on either one from run to run, so this is printed and not tested.
+    console.log(`INFO  ${tag(`no withInMemoryScrolling: the product page opened at ${pages.join(' and ')} in two tries`)}`);
   }
 
   // 6. A shorter list, and a list that loads late (the README covers these).

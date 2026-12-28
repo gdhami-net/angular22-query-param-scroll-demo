@@ -76,8 +76,9 @@ scroll anchoring below).
   `'enabled'` restores positions.
 - **No scroll setting at all** (the router's default, `'disabled'`). Filter clicks stay put, but
   history doesn't come back right: the second Back puts the list at 3,240 instead of 2,400 in all
-  three browsers, and in Firefox and WebKit a product page opens 1,800 px down, where the list was.
-  Chromium opened it at the top; the check prints that as INFO.
+  three browsers, and in WebKit a product page opens 1,800 px down, where the list was. Firefox does
+  that in most runs and opens it at the top in the others. Chromium opened it at the top here. The
+  check tests WebKit and prints the other two as INFO.
 - **Page loads on a busy machine.** On the laptop this ran on, Chromium sometimes held a page's
   first request back for 30 s or more. The static server answers with `connection: close`, and a
   page load over 15 s is retried on a new page (at most twice). The check prints how many loads
