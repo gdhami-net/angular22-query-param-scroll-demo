@@ -85,7 +85,7 @@ scroll anchoring below).
 
 ## Output of `npm run check`
 
-A real run on 2026-12-27 (it took 205 s on this laptop), pasted from its log. After a run,
+A real run on 2026-12-28 (it took 217 s on this laptop), pasted from its log. After a run,
 `results/check.json` holds every number for every browser.
 
 ```
@@ -131,15 +131,95 @@ chromium 160.0.8195.19, window 1000 x 800, scrollY before -> after
     same, overflow-anchor: none       2400 -> 2400  in-stock rows still on screen 0/8, top row 30 -> 44
     sort from code, default           2400 -> 2400
     sort from code, scroll: manual    2400 -> 2400
-    history, default links           filter 2400->1860, scroll to 1800, product 0, Back 0, Back 3240, Forward 0
-    history, scroll="manual" links   filter 2400->1860, scroll to 1800, product 0, Back 1800, Back 3240, Forward 1800
+    history, default links           filter 2400->1860, scroll to 1800, product 0, Back 1800, Back 3240, Forward 1440
+    history, scroll="manual" links   filter 2400->1860, scroll to 1800, product 0, Back 1800, Back 3240, Forward 1440
     "On sale" (12 left), manual        2400 -> 540  (max scroll 680)
     list emptied while loading        2400 -> 2400  in-stock rows still on screen 0/8, top row 30 -> 44
     old list kept while loading       2400 -> 1860  in-stock rows still on screen 8/8, top row 30 -> 31
     same filter again, default        2400 -> 2400
     same filter again, manual         2400 -> 2400
 
-  (the Firefox 162.0 and WebKit 27.2 tables have the same layout and are left out here)
+firefox 162.0, window 1000 x 800, scrollY before -> after
+  enabled
+    filter link, router default       2400 -> 0     in-stock rows still on screen 0/8, top row 30 -> 1
+    filter link, scroll="manual"      2400 -> 1860  in-stock rows still on screen 8/8, top row 30 -> 31
+    same, overflow-anchor: none       2400 -> 2400  in-stock rows still on screen 0/8, top row 30 -> 44
+    sort from code, default           2400 -> 0
+    sort from code, scroll: manual    2400 -> 2400
+    history, default links           filter 2400->0, scroll to 1800, product 0, Back 1800, Back 2400, Forward 1800
+    history, scroll="manual" links   filter 2400->1860, scroll to 1800, product 0, Back 1800, Back 2400, Forward 1800
+    "On sale" (12 left), manual        2400 -> 540  (max scroll 680)
+    list emptied while loading        2400 -> 20    in-stock rows still on screen 0/8, top row 30 -> 1
+    old list kept while loading       2400 -> 1860  in-stock rows still on screen 8/8, top row 30 -> 31
+    same filter again, default        2400 -> 0
+    same filter again, manual         2400 -> 2400
+  top
+    filter link, router default       2400 -> 0     in-stock rows still on screen 0/8, top row 30 -> 1
+    filter link, scroll="manual"      2400 -> 1860  in-stock rows still on screen 8/8, top row 30 -> 31
+    same, overflow-anchor: none       2400 -> 2400  in-stock rows still on screen 0/8, top row 30 -> 44
+    sort from code, default           2400 -> 0
+    sort from code, scroll: manual    2400 -> 2400
+    history, default links           filter 2400->0, scroll to 1800, product 0, Back 0, Back 0, Forward 0
+    history, scroll="manual" links   filter 2400->1860, scroll to 1800, product 0, Back 0, Back 0, Forward 0
+    "On sale" (12 left), manual        2400 -> 540  (max scroll 680)
+    list emptied while loading        2400 -> 20    in-stock rows still on screen 0/8, top row 30 -> 1
+    old list kept while loading       2400 -> 1860  in-stock rows still on screen 8/8, top row 30 -> 31
+    same filter again, default        2400 -> 0
+    same filter again, manual         2400 -> 2400
+  no-scrolling
+    filter link, router default       2400 -> 1860  in-stock rows still on screen 8/8, top row 30 -> 31
+    filter link, scroll="manual"      2400 -> 1860  in-stock rows still on screen 8/8, top row 30 -> 31
+    same, overflow-anchor: none       2400 -> 2400  in-stock rows still on screen 0/8, top row 30 -> 44
+    sort from code, default           2400 -> 2400
+    sort from code, scroll: manual    2400 -> 2400
+    history, default links           filter 2400->1860, scroll to 1800, product 0, Back 0, Back 3240, Forward 0
+    history, scroll="manual" links   filter 2400->1860, scroll to 1800, product 1800, Back 1800, Back 3240, Forward 1440
+    "On sale" (12 left), manual        2400 -> 540  (max scroll 680)
+    list emptied while loading        2400 -> 20    in-stock rows still on screen 0/8, top row 30 -> 1
+    old list kept while loading       2400 -> 1860  in-stock rows still on screen 8/8, top row 30 -> 31
+    same filter again, default        2400 -> 2400
+    same filter again, manual         2400 -> 2400
+
+webkit 27.2, window 1000 x 800, scrollY before -> after
+  enabled
+    filter link, router default       2400 -> 0     in-stock rows still on screen 0/8, top row 30 -> 1
+    filter link, scroll="manual"      2400 -> 1860  in-stock rows still on screen 8/8, top row 30 -> 31
+    same, overflow-anchor: none       2400 -> 2400  in-stock rows still on screen 0/8, top row 30 -> 44
+    sort from code, default           2400 -> 0
+    sort from code, scroll: manual    2400 -> 2400
+    history, default links           filter 2400->0, scroll to 1800, product 0, Back 1800, Back 2400, Forward 1800
+    history, scroll="manual" links   filter 2400->1860, scroll to 1800, product 0, Back 1800, Back 2400, Forward 1800
+    "On sale" (12 left), manual        2400 -> 680  (max scroll 680)
+    list emptied while loading        2400 -> 20    in-stock rows still on screen 0/8, top row 30 -> 1
+    old list kept while loading       2400 -> 1860  in-stock rows still on screen 8/8, top row 30 -> 31
+    same filter again, default        2400 -> 0
+    same filter again, manual         2400 -> 2400
+  top
+    filter link, router default       2400 -> 0     in-stock rows still on screen 0/8, top row 30 -> 1
+    filter link, scroll="manual"      2400 -> 1860  in-stock rows still on screen 8/8, top row 30 -> 31
+    same, overflow-anchor: none       2400 -> 2400  in-stock rows still on screen 0/8, top row 30 -> 44
+    sort from code, default           2400 -> 0
+    sort from code, scroll: manual    2400 -> 2400
+    history, default links           filter 2400->0, scroll to 1800, product 0, Back 0, Back 0, Forward 0
+    history, scroll="manual" links   filter 2400->1860, scroll to 1800, product 0, Back 0, Back 0, Forward 0
+    "On sale" (12 left), manual        2400 -> 680  (max scroll 680)
+    list emptied while loading        2400 -> 20    in-stock rows still on screen 0/8, top row 30 -> 1
+    old list kept while loading       2400 -> 1860  in-stock rows still on screen 8/8, top row 30 -> 31
+    same filter again, default        2400 -> 0
+    same filter again, manual         2400 -> 2400
+  no-scrolling
+    filter link, router default       2400 -> 1860  in-stock rows still on screen 8/8, top row 30 -> 31
+    filter link, scroll="manual"      2400 -> 1860  in-stock rows still on screen 8/8, top row 30 -> 31
+    same, overflow-anchor: none       2400 -> 2400  in-stock rows still on screen 0/8, top row 30 -> 44
+    sort from code, default           2400 -> 2400
+    sort from code, scroll: manual    2400 -> 2400
+    history, default links           filter 2400->1860, scroll to 1800, product 1800, Back 0, Back 3240, Forward 0
+    history, scroll="manual" links   filter 2400->1860, scroll to 1800, product 1800, Back 0, Back 3240, Forward 0
+    "On sale" (12 left), manual        2400 -> 680  (max scroll 680)
+    list emptied while loading        2400 -> 20    in-stock rows still on screen 0/8, top row 30 -> 1
+    old list kept while loading       2400 -> 1860  in-stock rows still on screen 8/8, top row 30 -> 31
+    same filter again, default        2400 -> 2400
+    same filter again, manual         2400 -> 2400
 
 PASS  chromium: no withInMemoryScrolling: a filter click leaves the shopper on the same rows  (scrollY 2400 -> 1860, in-stock rows still on screen 8/8)
 PASS  chromium: no withInMemoryScrolling: the sort leaves scrollY alone
@@ -159,7 +239,7 @@ PASS  chromium: 'top': Back and Forward go to the top even after opt-out clicks
 PASS  chromium: no withInMemoryScrolling: the second Back does not find the list where the shopper left it  (second Back -> 3240, the list was left at 2400)
 INFO  chromium: no withInMemoryScrolling: the product page opened at 0
 PASS  chromium: a filter that leaves 12 products: the page ends higher up, never at the top  (540, max 680)
-INFO  chromium: list emptied while it loads: ends at 2400 (same pixel value, but none of the rows the shopper was reading)
+PASS  chromium: list emptied while it loads: none of the rows the shopper was reading are left, even with scroll="manual"  (ends at 2400, in-stock rows still on screen 0/8)
 PASS  chromium: old list kept on screen while it loads: the shopper stays on the same rows  (scrollY 2400 -> 1860, in-stock rows still on screen 8/8)
 PASS  firefox: no withInMemoryScrolling: a filter click leaves the shopper on the same rows  (scrollY 2400 -> 1860, in-stock rows still on screen 8/8)
 PASS  firefox: no withInMemoryScrolling: the sort leaves scrollY alone
@@ -179,7 +259,7 @@ PASS  firefox: 'top': Back and Forward go to the top even after opt-out clicks
 PASS  firefox: no withInMemoryScrolling: the second Back does not find the list where the shopper left it  (second Back -> 3240, the list was left at 2400)
 PASS  firefox: no withInMemoryScrolling: the product page opens part-way down, where the list was  (product page at 1800)
 PASS  firefox: a filter that leaves 12 products: the page ends higher up, never at the top  (540, max 680)
-PASS  firefox: list emptied while it loads: the position is lost even with scroll="manual"  (ends at 20)
+PASS  firefox: list emptied while it loads: none of the rows the shopper was reading are left, even with scroll="manual"  (ends at 20, in-stock rows still on screen 0/8)
 PASS  firefox: old list kept on screen while it loads: the shopper stays on the same rows  (scrollY 2400 -> 1860, in-stock rows still on screen 8/8)
 PASS  webkit: no withInMemoryScrolling: a filter click leaves the shopper on the same rows  (scrollY 2400 -> 1860, in-stock rows still on screen 8/8)
 PASS  webkit: no withInMemoryScrolling: the sort leaves scrollY alone
@@ -199,7 +279,7 @@ PASS  webkit: 'top': Back and Forward go to the top even after opt-out clicks
 PASS  webkit: no withInMemoryScrolling: the second Back does not find the list where the shopper left it  (second Back -> 3240, the list was left at 2400)
 PASS  webkit: no withInMemoryScrolling: the product page opens part-way down, where the list was  (product page at 1800)
 PASS  webkit: a filter that leaves 12 products: the page ends higher up, never at the top  (680, max 680)
-PASS  webkit: list emptied while it loads: the position is lost even with scroll="manual"  (ends at 20)
+PASS  webkit: list emptied while it loads: none of the rows the shopper was reading are left, even with scroll="manual"  (ends at 20, in-stock rows still on screen 0/8)
 PASS  webkit: old list kept on screen while it loads: the shopper stays on the same rows  (scrollY 2400 -> 1860, in-stock rows still on screen 8/8)
 
 ng build with Angular 22.2.7 ...

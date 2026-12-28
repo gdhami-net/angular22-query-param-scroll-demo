@@ -117,11 +117,8 @@ for (const engine of engines) {
   const s = enabled.shortList;
   check(tag('a filter that leaves 12 products: the page ends higher up, never at the top'), s.products === 12 && s.after > 0 && s.after <= s.maxScroll, `${s.after}, max ${s.maxScroll}`);
   const lb = enabled.lateBlank;
-  if (engine === 'chromium') {
-    console.log(`INFO  ${tag(`list emptied while it loads: ends at ${lb.after} (same pixel value, but none of the rows the shopper was reading)`)}`);
-  } else {
-    check(tag('list emptied while it loads: the position is lost even with scroll="manual"'), lb.products === 80 && lb.after < 100, `ends at ${lb.after}`);
-  }
+  // Chromium comes back to the same pixel value, so the rows are what counts.
+  check(tag('list emptied while it loads: none of the rows the shopper was reading are left, even with scroll="manual"'), lb.products === 80 && lb.inStockRowsStillOnScreen === 0, `ends at ${lb.after}, in-stock rows still on screen ${lb.inStockRowsStillOnScreen}/${lb.inStockRowsSeen}`);
   check(tag('old list kept on screen while it loads: the shopper stays on the same rows'), enabled.lateKeep.products === 80 && sameRows(enabled.lateKeep), rowsNote(enabled.lateKeep));
 }
 
